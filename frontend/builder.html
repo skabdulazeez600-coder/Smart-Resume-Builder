@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Smart Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Smart Resume Builder</div>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </nav>
+    </header>
+
+    <main class="builder-layout">
+        <section class="builder-form-panel">
+            <div class="page-heading compact">
+                <div>
+                    <h1 id="pageTitle">Create Resume</h1>
+                    <p>Fill in your information. Use the preview on the right.</p>
+                </div>
+                <button id="saveResumeBtn" class="btn btn-primary">Save Resume</button>
+            </div>
+
+            <form id="resumeForm">
+                <input id="resumeTitle" type="text" placeholder="Resume title" value="My Resume">
+
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="two-col">
+                        <label>Full Name
+                            <input id="fullName" type="text" placeholder="Your full name">
+                        </label>
+                        <label>Professional Title
+                            <input id="professionalTitle" type="text" placeholder="Computer Science Student">
+                        </label>
+                    </div>
+                    <div class="two-col">
+                        <label>Email
+                            <input id="resumeEmail" type="email">
+                        </label>
+                        <label>Phone
+                            <input id="phone" type="text">
+                        </label>
+                    </div>
+                    <div class="two-col">
+                        <label>Location
+                            <input id="location" type="text">
+                        </label>
+                        <label>Profile Photo URL
+                            <input id="photo" type="url" placeholder="https://...">
+                        </label>
+                    </div>
+                    <div class="three-col">
+                        <label>LinkedIn
+                            <input id="linkedin" type="url">
+                        </label>
+                        <label>GitHub
+                            <input id="github" type="url">
+                        </label>
+                        <label>Portfolio
+                            <input id="portfolio" type="url">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Career Objective & Summary</legend>
+                    <label>Career Objective
+                        <textarea id="objective" rows="4"></textarea>
+                    </label>
+                    <label>Professional Summary
+                        <textarea id="summary" rows="4"></textarea>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Education</legend>
+                    <div id="educationList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="education">+ Add Education</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Technical & Soft Skills</legend>
+                    <label>Technical Skills
+                        <textarea id="technicalSkills" rows="3" placeholder="HTML, CSS, JavaScript, Python, SQL"></textarea>
+                    </label>
+                    <label>Soft Skills
+                        <textarea id="softSkills" rows="3" placeholder="Communication, Teamwork, Problem Solving"></textarea>
+                    </label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Work Experience</legend>
+                    <div id="experienceList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="experience">+ Add Experience</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Projects</legend>
+                    <div id="projectList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="projects">+ Add Project</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Certifications</legend>
+                    <div id="certificationList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="certifications">+ Add Certification</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Achievements & Awards</legend>
+                    <div id="achievementList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="achievements">+ Add Achievement</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Workshops</legend>
+                    <div id="workshopList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="workshops">+ Add Workshop</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Languages</legend>
+                    <div id="languageList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="languages">+ Add Language</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Hobbies & Interests</legend>
+                    <input id="hobbies" type="text" placeholder="Coding, Reading, Photography">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Volunteer Experience</legend>
+                    <div id="volunteerList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="volunteer">+ Add Volunteer Experience</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Publications</legend>
+                    <div id="publicationList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="publications">+ Add Publication</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>References</legend>
+                    <div id="referenceList"></div>
+                    <button type="button" class="btn btn-secondary add-btn" data-section="references">+ Add Reference</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Resume Design</legend>
+                    <div class="three-col">
+                        <label>Template
+                            <select id="template">
+                                <option value="classic">Classic</option>
+                                <option value="modern">Modern</option>
+                                <option value="minimal">Minimal</option>
+                            </select>
+                        </label>
+                        <label>Theme Color
+                            <input id="themeColor" type="color" value="#2563eb">
+                        </label>
+                        <label>Font
+                            <select id="font">
+                                <option value="Arial">Arial</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Trebuchet MS">Trebuchet MS</option>
+                            </select>
+                        </label>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <aside class="preview-panel">
+            <div class="preview-toolbar">
+                <button id="printBtn" class="btn btn-secondary">Print / Save PDF</button>
+            </div>
+            <div id="resumePreview" class="resume-paper"></div>
+        </aside>
+    </main>
+
+    <script src="js/builder.js"></script>
+</body>
+</html>

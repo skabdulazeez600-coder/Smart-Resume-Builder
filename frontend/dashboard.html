@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Resume Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Smart Resume Builder</div>
+        <div class="nav-actions">
+            <span id="welcomeUser"></span>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-heading">
+            <div>
+                <h1>My Resumes</h1>
+                <p>Create and manage your saved resumes.</p>
+            </div>
+            <a href="builder.html" class="btn btn-primary">+ Create Resume</a>
+        </div>
+
+        <div id="resumeList" class="resume-grid"></div>
+        <p id="message" class="form-message"></p>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
